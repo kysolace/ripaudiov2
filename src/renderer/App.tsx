@@ -4,7 +4,6 @@ import { useState, type ReactNode } from 'react';
 import { DropZone } from './components/DropZone';
 import { ErrorDialog } from './components/ErrorDialog';
 import { LinkInput } from './components/LinkInput';
-import { OutputOptions } from './components/OutputOptions';
 import { SegmentedControl } from './components/SegmentedControl';
 import { SettingsPanel } from './components/SettingsPanel';
 import { StatusBar } from './components/StatusBar';
@@ -15,6 +14,11 @@ import { useRipForm, type Mode } from './hooks/useRipForm';
 import { useTheme } from './hooks/useTheme';
 import { useUpdate } from './hooks/useUpdate';
 import { useWindowHeight } from './hooks/useWindowHeight';
+
+const FORMATS = [
+  { value: 'mp3', label: 'MP3' },
+  { value: 'wav', label: 'WAV' },
+] as const;
 
 const MODES: { value: Mode; label: ReactNode }[] = [
   { value: 'url', label: <><Link2 size={14} /> Link</> },
@@ -33,16 +37,15 @@ export function App() {
   return (
     <div ref={ref} {...form.dropHandlers} className="mx-auto max-w-[420px] bg-surface font-sans text-fg antialiased">
       <TitleBar
-        version={update.version}
         settingsOpen={settingsOpen}
         updateAvailable={update.available}
         onToggleSettings={() => setSettingsOpen((open) => !open)}
       />
-      <div className="relative">
+      <div className="relative grid">
         {/* Stays mounted behind settings so the form and window height are kept. */}
-        <main inert={settingsOpen || update.installing} className="flex flex-col gap-6 px-6 pb-6">
+        <main inert={settingsOpen || update.installing} className="col-start-1 row-start-1 flex flex-col justify-between gap-6 px-6 pt-1 pb-6">
           <SegmentedControl label="Source" options={MODES} value={form.mode} onChange={form.setMode} disabled={locked} />
-          <form onSubmit={form.submit} noValidate className="flex flex-col gap-4">
+          <form onSubmit={form.submit} noValidate className="flex flex-col gap-6">
             <div className="h-12">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div key={form.mode} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} transition={{ duration: 0.12 }}>
@@ -54,8 +57,8 @@ export function App() {
                 </motion.div>
               </AnimatePresence>
             </div>
-            <OutputOptions format={form.format} onFormat={form.setFormat} disabled={locked} />
-            <button type="submit" disabled={locked} className="control h-11 rounded-xl bg-accent text-sm font-semibold text-zinc-950 enabled:hover:brightness-110">
+            <SegmentedControl label="Format" options={FORMATS} value={form.format} onChange={form.setFormat} disabled={locked} />
+            <button type="submit" disabled={locked} className="control h-12 rounded-xl bg-accent text-sm font-semibold text-zinc-950 enabled:hover:brightness-110">
               Save as {form.format.toUpperCase()}
             </button>
           </form>
@@ -65,21 +68,18 @@ export function App() {
             onCancel={rip.cancel}
           />
         </main>
-        <AnimatePresence>
-          {settingsOpen && (
-            <SettingsPanel
-              theme={theme}
-              onTheme={setTheme}
-              bitrate={form.bitrate}
-              onBitrate={form.setBitrate}
-              version={update.version}
-              update={update.status}
-              busy={rip.busy}
-              onUpdate={update.run}
-              onClose={() => setSettingsOpen(false)}
-            />
-          )}
-        </AnimatePresence>
+        <SettingsPanel
+          open={settingsOpen}
+          theme={theme}
+          onTheme={setTheme}
+          bitrate={form.bitrate}
+          onBitrate={form.setBitrate}
+          version={update.version}
+          update={update.status}
+          busy={rip.busy}
+          onUpdate={update.run}
+          onClose={() => setSettingsOpen(false)}
+        />
         <AnimatePresence>{update.installing && <UpdateOverlay update={update.status} />}</AnimatePresence>
       </div>
       <ErrorDialog failure={rip.failure} onClose={rip.dismissFailure} />

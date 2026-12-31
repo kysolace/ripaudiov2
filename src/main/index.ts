@@ -8,7 +8,9 @@ import { rip } from './ripper';
 import { createToolFinder } from './tools';
 import { updateTools } from './toolUpdater';
 
-const WIDTH = 420;
+/** Enlarges the whole interface for readability. */
+const SCALE = 1.15;
+const WIDTH = Math.round(420 * SCALE);
 let window: BrowserWindow | null = null;
 let job: AbortController | null = null;
 
@@ -73,8 +75,11 @@ function createWindow(): void {
       preload: path.join(__dirname, '../preload/index.js'),
       contextIsolation: true,
       sandbox: true,
+      zoomFactor: SCALE,
     },
   });
+  // Chromium can restore an older zoom level for the page, so set it again once loaded.
+  window.webContents.on('did-finish-load', () => window?.webContents.setZoomFactor(SCALE));
   window.once('ready-to-show', () => window?.show());
   window.on('closed', () => (window = null));
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -137,7 +142,7 @@ function registerIpc(updater: ReturnType<typeof createAppUpdater>): void {
     const max = screen.getDisplayMatching(window.getBounds()).workAreaSize.height;
     // Windows ignores programmatic resizing of non-resizable windows unless it is briefly allowed.
     window.setResizable(true);
-    window.setContentSize(WIDTH, Math.round(Math.min(max, Math.max(200, height))));
+    window.setContentSize(WIDTH, Math.min(max, Math.ceil(Math.max(200, height) * SCALE)));
     window.setResizable(false);
   });
 }

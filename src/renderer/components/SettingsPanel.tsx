@@ -1,11 +1,11 @@
 import { ArrowDownToLine, Check, CircleAlert, LoaderCircle, Moon, RefreshCw, Sun } from 'lucide-react';
-import { motion } from 'motion/react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { BITRATES, type Bitrate, type Theme, type UpdateStatus } from '../../shared/types';
 import { describeUpdate } from '../lib/status';
 import { SegmentedControl } from './SegmentedControl';
 
 interface Props {
+  open: boolean;
   theme: Theme;
   onTheme(theme: Theme): void;
   bitrate: Bitrate;
@@ -31,24 +31,27 @@ function StatusIcon({ state }: { state: UpdateStatus['state'] }) {
   return null;
 }
 
-export function SettingsPanel({ theme, onTheme, bitrate, onBitrate, version, update, busy, onUpdate, onClose }: Props) {
+export function SettingsPanel({ open, theme, onTheme, bitrate, onBitrate, version, update, busy, onUpdate, onClose }: Props) {
   const panel = useRef<HTMLElement>(null);
-  useEffect(() => panel.current?.focus(), []);
+  useEffect(() => {
+    if (open) panel.current?.focus();
+  }, [open]);
   const available = update.state === 'available';
   const message = describeUpdate(update);
   const Icon = available ? ArrowDownToLine : RefreshCw;
 
   return (
-    <motion.section
+    <section
       ref={panel}
       tabIndex={-1}
       aria-label="Settings"
       onKeyDown={(event) => event.key === 'Escape' && onClose()}
-      initial={{ opacity: 0, x: -12 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -12 }}
-      transition={{ type: 'spring', stiffness: 500, damping: 38 }}
-      className="absolute inset-0 flex flex-col gap-4 overflow-auto bg-surface px-6 pb-6 outline-none"
+      inert={!open}
+      // Shares a grid cell with the main view, so the window always fits the taller of the two.
+      // Visibility is only transitioned on the way out, so the panel can take focus as soon as it opens.
+      className={`z-[5] col-start-1 row-start-1 flex flex-col gap-4 bg-surface px-6 pt-1 pb-6 outline-none duration-200 ease-out ${
+        open ? 'visible translate-x-0 opacity-100 transition-[opacity,translate]' : 'invisible -translate-x-3 opacity-0 transition-[opacity,translate,visibility]'
+      }`}
     >
       <div className="flex flex-col gap-2">
         <h2 className="text-xs font-medium text-muted">Appearance</h2>
@@ -85,6 +88,6 @@ export function SettingsPanel({ theme, onTheme, bitrate, onBitrate, version, upd
           </button>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

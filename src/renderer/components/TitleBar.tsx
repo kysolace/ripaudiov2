@@ -2,20 +2,18 @@ import { ArrowLeft, Minus, Settings, X } from 'lucide-react';
 import { api } from '../lib/api';
 
 interface Props {
-  version: string;
   settingsOpen: boolean;
   updateAvailable: boolean;
   onToggleSettings(): void;
 }
 
-export function TitleBar({ version, settingsOpen, updateAvailable, onToggleSettings }: Props) {
+export function TitleBar({ settingsOpen, updateAvailable, onToggleSettings }: Props) {
   const label = settingsOpen ? 'Back' : updateAvailable ? 'Settings, update available' : 'Settings';
   return (
     <header className="drag relative flex items-center justify-between px-4 py-3">
       {/* Keep first: a later element in a drag region would block the buttons beneath it. */}
       <h1 className="pointer-events-none absolute inset-x-24 text-center text-sm font-semibold tracking-tight text-fg">
         rip<span className="text-soft">Audio</span>
-        {version && <span className="font-normal text-muted tabular-nums"> • v{version}</span>}
       </h1>
       <button type="button" className="icon-button relative" aria-label={label} title={label} onClick={onToggleSettings}>
         {settingsOpen ? <ArrowLeft size={16} /> : <Settings size={16} />}
