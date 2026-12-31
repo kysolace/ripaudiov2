@@ -1,13 +1,15 @@
 import { ArrowDownToLine, Check, CircleAlert, LoaderCircle, Moon, RefreshCw, Sun } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useRef, type ReactNode } from 'react';
-import type { Theme, UpdateStatus } from '../../shared/types';
+import { BITRATES, type Bitrate, type Theme, type UpdateStatus } from '../../shared/types';
 import { describeUpdate } from '../lib/status';
 import { SegmentedControl } from './SegmentedControl';
 
 interface Props {
   theme: Theme;
   onTheme(theme: Theme): void;
+  bitrate: Bitrate;
+  onBitrate(bitrate: Bitrate): void;
   version: string;
   update: UpdateStatus;
   /** A rip is running, so an update cannot start yet. */
@@ -29,7 +31,7 @@ function StatusIcon({ state }: { state: UpdateStatus['state'] }) {
   return null;
 }
 
-export function SettingsPanel({ theme, onTheme, version, update, busy, onUpdate, onClose }: Props) {
+export function SettingsPanel({ theme, onTheme, bitrate, onBitrate, version, update, busy, onUpdate, onClose }: Props) {
   const panel = useRef<HTMLElement>(null);
   useEffect(() => panel.current?.focus(), []);
   const available = update.state === 'available';
@@ -46,15 +48,24 @@ export function SettingsPanel({ theme, onTheme, version, update, busy, onUpdate,
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -12 }}
       transition={{ type: 'spring', stiffness: 500, damping: 38 }}
-      className="absolute inset-0 flex flex-col gap-6 overflow-auto bg-surface px-6 pb-6 outline-none"
+      className="absolute inset-0 flex flex-col gap-4 overflow-auto bg-surface px-6 pb-6 outline-none"
     >
       <div className="flex flex-col gap-2">
         <h2 className="text-xs font-medium text-muted">Appearance</h2>
         <SegmentedControl label="Theme" options={THEMES} value={theme} onChange={onTheme} />
       </div>
       <div className="flex flex-col gap-2">
+        <h2 className="text-xs font-medium text-muted">Default MP3 bitrate (kbps)</h2>
+        <SegmentedControl
+          label="Default MP3 bitrate in kbps"
+          options={BITRATES.map((value) => ({ value, label: value }))}
+          value={bitrate}
+          onChange={onBitrate}
+        />
+      </div>
+      <div className="flex flex-col gap-2">
         <h2 className="text-xs font-medium text-muted">Software update</h2>
-        <div className="flex flex-col gap-4 rounded-xl border border-line bg-field p-4">
+        <div className="flex flex-col gap-3 rounded-xl border border-line bg-field p-3">
           <div className="flex flex-col gap-1">
             <p className="text-sm font-medium text-fg tabular-nums">ripAudio {version && `v${version}`}</p>
             {message && (

@@ -54,7 +54,7 @@ export function App() {
                 </motion.div>
               </AnimatePresence>
             </div>
-            <OutputOptions format={form.format} bitrate={form.bitrate} onFormat={form.setFormat} onBitrate={form.setBitrate} disabled={locked} />
+            <OutputOptions format={form.format} onFormat={form.setFormat} disabled={locked} />
             <button type="submit" disabled={locked} className="control h-11 rounded-xl bg-accent text-sm font-semibold text-zinc-950 enabled:hover:brightness-110">
               Save as {form.format.toUpperCase()}
             </button>
@@ -70,6 +70,8 @@ export function App() {
             <SettingsPanel
               theme={theme}
               onTheme={setTheme}
+              bitrate={form.bitrate}
+              onBitrate={form.setBitrate}
               version={update.version}
               update={update.status}
               busy={rip.busy}

@@ -6,10 +6,10 @@ Rebuilt from [ripaudio](https://github.com/kysolace/ripaudio) with Electron, Rea
 ## Use
 
 1. Choose **Link** or **Video file** (or drop a file anywhere on the window).
-2. Pick **MP3** (320, 256, 192, 128 or 96 kbps) or **WAV**.
+2. Pick **MP3** or **WAV**. The MP3 bitrate (320, 256, 192, 128 or 96 kbps) is set in settings and remembered.
 3. Press **Save** (or Enter) and choose where the file goes. `Esc` closes pop-ups and settings.
 
-The gear opens settings: dark or light theme, and software update.
+The gear opens settings: dark or light theme, default MP3 bitrate, and software update.
 
 ## Install
 
