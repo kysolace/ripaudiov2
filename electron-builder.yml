@@ -1,0 +1,23 @@
+appId: com.kysolace.ripaudio
+productName: ripAudio
+directories:
+  output: release
+files:
+  - dist/**
+  - package.json
+extraResources:
+  - from: tools
+    to: tools
+win:
+  target:
+    - target: nsis
+      arch: x64
+nsis:
+  oneClick: true
+  perMachine: false
+  artifactName: ripAudio-Setup-${version}.${ext}
+publish:
+  provider: github
+  owner: kysolace
+  repo: ripaudiov2
+  releaseType: release
