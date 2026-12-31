@@ -1,6 +1,7 @@
 import { useEffect, useState, type DragEvent, type FormEvent } from 'react';
 import type { Bitrate, Format, MediaFile, RipRequest, Source } from '../../shared/types';
 import { parseMediaUrl } from '../../shared/url';
+import { isVideoFile } from '../../shared/video';
 import { api } from '../lib/api';
 
 export type Mode = 'url' | 'file';
@@ -71,7 +72,10 @@ export function useRipForm(options: { busy: boolean; onEdit(): void; onSubmit(re
       const media = dropped && !busy ? api.describeFile(dropped) : null;
       if (!media) return;
       setMode('file');
-      edit(setFile)(media);
+      onEdit();
+      // The file dialog only offers video files; dropped files need the same check.
+      if (!isVideoFile(media.name)) return setError('Choose a video file');
+      edit<MediaFile | null>(setFile)(media);
     },
   };
 

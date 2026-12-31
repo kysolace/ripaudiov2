@@ -2,6 +2,7 @@ import { copyFile, mkdir, mkdtemp, readdir, rename, rm, stat } from 'node:fs/pro
 import path from 'node:path';
 import { BITRATES, type Progress, type RipRequest, type RipResult } from '../shared/types';
 import { parseMediaUrl } from '../shared/url';
+import { isVideoFile } from '../shared/video';
 import { convertArgs, downloadArgs, titleArgs } from './args';
 import { createConvertParser, fallbackTitle, parseDownloadPercent, safeFileName } from './parse';
 import { CancelledError, run } from './process';
@@ -60,6 +61,7 @@ export async function rip(request: RipRequest, deps: RipperDeps, signal: AbortSi
     } else {
       const info = path.isAbsolute(source.path) ? await stat(source.path).catch(() => null) : null;
       if (!info?.isFile()) return { status: 'error', message: 'That file could not be found.' };
+      if (!isVideoFile(source.path)) return { status: 'error', message: 'Choose a video file.' };
       title = path.parse(source.path).name;
     }
 

@@ -3,6 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { autoUpdater } from 'electron-updater';
 import type { Format, MediaFile, RipRequest, RipResult, Theme } from '../shared/types';
+import { VIDEO_EXTENSIONS } from '../shared/video';
 import { createAppUpdater } from './appUpdater';
 import { rip } from './ripper';
 import { createToolFinder } from './tools';
@@ -111,13 +112,7 @@ function registerIpc(updater: ReturnType<typeof createAppUpdater>): void {
     const { canceled, filePaths } = await dialog.showOpenDialog(window, {
       title: 'Select a video file',
       properties: ['openFile'],
-      filters: [
-        {
-          name: 'Video and audio files',
-          extensions: ['mp4', 'mkv', 'mov', 'avi', 'webm', 'm4v', 'wmv', 'flv', 'mpeg', 'mpg', 'ts', 'm2ts', '3gp', 'ogv', 'm4a'],
-        },
-        { name: 'All files', extensions: ['*'] },
-      ],
+      filters: [{ name: 'Video files', extensions: VIDEO_EXTENSIONS }],
     });
     const file = filePaths[0];
     return canceled || !file ? null : { path: file, name: path.basename(file) };
