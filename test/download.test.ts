@@ -47,7 +47,7 @@ printf audio > "$(printf %s "$out" | sed 's/%(ext)s/mp3/')"`,
   const leftovers = () => readdirSync(folder).filter((name) => name.startsWith('.ripaudio-'));
 
   it('suggests the title, reports progress and saves the file', async () => {
-    const { result, progress, suggested, target } = await download('https://example.test/song');
+    const { result, progress, suggested, target } = await download('https://youtu.be/song');
     expect(result).toEqual({ status: 'done', path: target });
     expect(suggested).toBe('My_ Song.mp3');
     expect(progress).toContainEqual({ phase: 'downloading', percent: 50 });
@@ -55,13 +55,13 @@ printf audio > "$(printf %s "$out" | sed 's/%(ext)s/mp3/')"`,
     expect(leftovers()).toEqual([]);
   });
   it('returns the downloader error', async () => {
-    const { result } = await download('https://example.test/fail');
+    const { result } = await download('https://youtu.be/fail');
     expect(result).toMatchObject({ status: 'error', details: 'ERROR: nope' });
   });
   it('can be cancelled', async () => {
     const controller = new AbortController();
     setTimeout(() => controller.abort(), 300);
-    const { result } = await download('https://example.test/slow', controller.signal);
+    const { result } = await download('https://youtu.be/slow', controller.signal);
     expect(result.status).toBe('cancelled');
     expect(leftovers()).toEqual([]);
   });

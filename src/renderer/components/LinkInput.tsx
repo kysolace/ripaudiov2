@@ -16,10 +16,11 @@ export function LinkInput({ value, onChange, invalid, disabled }: Props) {
 
   return (
     <div
-      className={`flex h-12 items-center gap-2 rounded-xl border bg-field pr-2 pl-4 transition-all duration-200 ease-out focus-within:bg-field-hover ${invalid ? 'border-danger/70' : 'border-line focus-within:border-line-strong hover:border-line-strong'}`}
+      className={`flex h-12 items-center gap-1 rounded-xl border bg-field pr-1 pl-3 transition-all duration-200 ease-out focus-within:bg-field-hover ${invalid ? 'border-danger/70' : 'border-line focus-within:border-line-strong hover:border-line-strong'}`}
     >
       <input
-        type="url"
+        type="text"
+        inputMode="url"
         autoFocus
         spellCheck={false}
         aria-label="Media link"
@@ -27,8 +28,8 @@ export function LinkInput({ value, onChange, invalid, disabled }: Props) {
         value={value}
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
-        placeholder="Paste a link"
-        className="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none select-text placeholder:text-faint disabled:opacity-40"
+        placeholder="Paste a link from YouTube, SoundCloud, Instagram Reels or TikTok"
+        className="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none select-text placeholder:text-xs placeholder:text-faint disabled:opacity-40"
       />
       <button
         type="button"
@@ -36,7 +37,7 @@ export function LinkInput({ value, onChange, invalid, disabled }: Props) {
         title="Paste from clipboard"
         disabled={disabled}
         onClick={paste}
-        className="control grid size-8 place-items-center rounded-lg text-muted hover:bg-hover hover:text-fg"
+        className="control grid size-7 shrink-0 place-items-center rounded-lg text-muted hover:bg-hover hover:text-fg"
       >
         <ClipboardPaste size={16} />
       </button>

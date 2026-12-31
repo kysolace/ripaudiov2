@@ -35,7 +35,7 @@ export function App() {
   const ref = useWindowHeight<HTMLDivElement>();
 
   return (
-    <div ref={ref} {...form.dropHandlers} className="mx-auto max-w-[420px] bg-surface font-sans text-fg antialiased">
+    <div ref={ref} {...form.dropHandlers} className="mx-auto max-w-[480px] bg-surface font-sans text-fg antialiased">
       <TitleBar
         settingsOpen={settingsOpen}
         updateAvailable={update.available}

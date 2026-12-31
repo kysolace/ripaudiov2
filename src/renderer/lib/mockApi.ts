@@ -38,7 +38,7 @@ export function createMockApi(): RipApi {
     },
     pickFile: async () => sample,
     describeFile: (file) => ({ path: file.name, name: file.name }),
-    readClipboard: async () => 'https://soundcloud.com/artist/late-night-demo',
+    readClipboard: async () => 'soundcloud.com/artist/late-night-demo',
     reveal: () => undefined,
     getVersion: async () => '1.0.0',
     setTheme: () => undefined,

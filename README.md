@@ -6,6 +6,7 @@ Rebuilt from [ripaudio](https://github.com/kysolace/ripaudio) with Electron, Rea
 ## Use
 
 1. Choose **Link** or **Video file** (or drop a file anywhere on the window).
+Links must point at a YouTube video, SoundCloud track, Instagram Reel or TikTok video. `https://` is optional.
 2. Pick **MP3** or **WAV**. The MP3 bitrate (320, 256, 192, 128 or 96 kbps) is set in settings and remembered.
 3. Press **Save** (or Enter) and choose where the file goes. `Esc` closes pop-ups and settings.
 

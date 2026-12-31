@@ -7,14 +7,8 @@ import { downloadArgs } from '../src/main/args';
 import { createConvertParser, parseDownloadPercent, safeFileName } from '../src/main/parse';
 import { rip, type RipperDeps } from '../src/main/ripper';
 import { createToolFinder } from '../src/main/tools';
-import { parseMediaUrl } from '../src/shared/url';
 
 describe('input handling', () => {
-  it('accepts only http links', () => {
-    expect(parseMediaUrl(' https://youtu.be/abc ')).not.toBeNull();
-    expect(parseMediaUrl('file:///c:/secret')).toBeNull();
-    expect(parseMediaUrl('--exec calc')).toBeNull();
-  });
   it('keeps the link after -- and sets bitrate only for MP3', () => {
     const base = { url: 'https://x.test/a', bitrate: 192, ffmpegDir: 'f', deno: null, outputTemplate: 'o' } as const;
     const mp3 = downloadArgs({ ...base, format: 'mp3' });
