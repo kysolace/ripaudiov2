@@ -14,6 +14,7 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-fg: var(--fg);
+  --color-title: var(--title);
   --color-soft: var(--soft);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
@@ -33,6 +34,7 @@
   --line: rgb(255 255 255 / 0.1);
   --line-strong: rgb(255 255 255 / 0.25);
   --fg: #f4f4f5;
+  --title: #ffffff;
   --soft: #a1a1aa;
   --muted: #71717a;
   --faint: #52525b;
@@ -52,6 +54,7 @@
   --line: #e4e4e7;
   --line-strong: #a1a1aa;
   --fg: #18181b;
+  --title: #000000;
   --soft: #52525b;
   --muted: #71717a;
   --faint: #a1a1aa;
