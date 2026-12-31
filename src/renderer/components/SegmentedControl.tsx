@@ -24,7 +24,7 @@ export function SegmentedControl<T extends string | number>({ label, options, va
   }
 
   return (
-    <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className="flex rounded-xl border border-white/10 bg-white/[0.02] p-1">
+    <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className="flex rounded-xl border border-line bg-field p-1">
       {options.map((option) => {
         const selected = option.value === value;
         return (
@@ -36,13 +36,13 @@ export function SegmentedControl<T extends string | number>({ label, options, va
             tabIndex={selected ? 0 : -1}
             disabled={disabled}
             onClick={() => onChange(option.value)}
-            className={`control relative h-8 flex-1 rounded-lg text-xs font-medium tabular-nums ${selected ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+            className={`control relative h-8 flex-1 rounded-lg text-xs font-medium tabular-nums ${selected ? 'text-fg' : 'text-muted hover:text-soft'}`}
           >
             {selected && (
               <motion.span
                 layoutId={pill}
                 transition={{ type: 'spring', stiffness: 500, damping: 38 }}
-                className="absolute inset-0 rounded-lg bg-white/10"
+                className="absolute inset-0 rounded-lg bg-pill shadow-pill"
               />
             )}
             <span className="relative flex items-center justify-center gap-2">{option.label}</span>

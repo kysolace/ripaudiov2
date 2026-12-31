@@ -1,7 +1,8 @@
-import { app, BrowserWindow, clipboard, dialog, ipcMain, screen, shell } from 'electron';
+import { app, BrowserWindow, clipboard, dialog, ipcMain, nativeTheme, screen, shell } from 'electron';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import type { Format, MediaFile, RipRequest, RipResult } from '../shared/types';
+import { autoUpdater } from 'electron-updater';
+import type { Format, MediaFile, RipRequest, RipResult, Theme } from '../shared/types';
 import { createAppUpdater } from './appUpdater';
 import { rip } from './ripper';
 import { createToolFinder } from './tools';
@@ -17,14 +18,32 @@ const bundledTools = () =>
   app.isPackaged ? path.join(process.resourcesPath, 'tools') : path.join(app.getAppPath(), 'tools');
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
 
-function lastFolder(): string {
+interface Settings {
+  folder?: string;
+  theme?: Theme;
+}
+
+const BACKGROUND: Record<Theme, string> = { dark: '#09090b', light: '#fafafa' };
+
+function readSettings(): Settings {
   try {
-    const { folder } = JSON.parse(readFileSync(settingsFile(), 'utf8')) as { folder?: string };
-    if (folder && existsSync(folder)) return folder;
+    return JSON.parse(readFileSync(settingsFile(), 'utf8')) as Settings;
   } catch {
-    // No saved preference yet.
+    return {}; // Nothing saved yet.
   }
-  return path.join(app.getPath('music'), 'ripAudio');
+}
+
+function saveSettings(changes: Settings): void {
+  try {
+    writeFileSync(settingsFile(), JSON.stringify({ ...readSettings(), ...changes }));
+  } catch {
+    // Preferences are a convenience only.
+  }
+}
+
+function lastFolder(): string {
+  const { folder } = readSettings();
+  return folder && existsSync(folder) ? folder : path.join(app.getPath('music'), 'ripAudio');
 }
 
 async function chooseTarget(name: string, format: Format): Promise<string | null> {
@@ -35,11 +54,7 @@ async function chooseTarget(name: string, format: Format): Promise<string | null
     filters: [{ name: `${format.toUpperCase()} audio`, extensions: [format] }],
   });
   if (canceled || !filePath) return null;
-  try {
-    writeFileSync(settingsFile(), JSON.stringify({ folder: path.dirname(filePath) }));
-  } catch {
-    // Remembering the folder is a convenience only.
-  }
+  saveSettings({ folder: path.dirname(filePath) });
   return filePath;
 }
 
@@ -53,7 +68,7 @@ function createWindow(): void {
     maximizable: false,
     fullscreenable: false,
     show: false,
-    backgroundColor: '#09090b',
+    backgroundColor: BACKGROUND[readSettings().theme ?? 'dark'],
     webPreferences: {
       preload: path.join(__dirname, '../preload/index.js'),
       contextIsolation: true,
@@ -69,7 +84,7 @@ function createWindow(): void {
 
 function registerIpc(updater: ReturnType<typeof createAppUpdater>): void {
   ipcMain.handle('rip', async (_event, request: RipRequest): Promise<RipResult> => {
-    if (job) return { status: 'error', message: 'Another job is already running.' };
+    if (job || updater.installing()) return { status: 'error', message: 'ripAudio is busy. Try again in a moment.' };
     job = new AbortController();
     try {
       return await rip(
@@ -83,6 +98,7 @@ function registerIpc(updater: ReturnType<typeof createAppUpdater>): void {
       );
     } finally {
       job = null;
+      updater.resume();
     }
   });
   ipcMain.on('cancel', () => job?.abort());
@@ -107,10 +123,14 @@ function registerIpc(updater: ReturnType<typeof createAppUpdater>): void {
     if (typeof file === 'string' && existsSync(file)) shell.showItemInFolder(file);
   });
   ipcMain.on('update-check', () => updater.check());
-  ipcMain.on('update-install', () => {
-    if (!job) updater.install();
-  });
   ipcMain.handle('update-get', () => updater.get());
+  ipcMain.handle('version', () => app.getVersion());
+  ipcMain.on('theme', (_event, theme: Theme) => {
+    if (theme !== 'dark' && theme !== 'light') return;
+    nativeTheme.themeSource = theme; // also themes the save and open dialogs
+    window?.setBackgroundColor(BACKGROUND[theme]);
+    saveSettings({ theme });
+  });
   ipcMain.on('minimize', () => window?.minimize());
   ipcMain.on('close', () => window?.close());
   ipcMain.on('height', (_event, height: number) => {
@@ -134,7 +154,11 @@ if (!app.requestSingleInstanceLock()) {
   app.on('before-quit', () => job?.abort());
 
   void app.whenReady().then(() => {
-    const updater = createAppUpdater((status) => send('update', status));
+    const updater = createAppUpdater(autoUpdater, {
+      enabled: app.isPackaged,
+      isBusy: () => job !== null,
+      onChange: (status) => send('update', status),
+    });
     registerIpc(updater);
     createWindow();
     updater.check();

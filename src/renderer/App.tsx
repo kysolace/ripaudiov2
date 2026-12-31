@@ -1,15 +1,18 @@
 import { Link2, Video } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { DropZone } from './components/DropZone';
 import { ErrorDialog } from './components/ErrorDialog';
 import { LinkInput } from './components/LinkInput';
 import { OutputOptions } from './components/OutputOptions';
 import { SegmentedControl } from './components/SegmentedControl';
+import { SettingsPanel } from './components/SettingsPanel';
 import { StatusBar } from './components/StatusBar';
 import { TitleBar } from './components/TitleBar';
+import { UpdateOverlay } from './components/UpdateOverlay';
 import { useRip } from './hooks/useRip';
 import { useRipForm, type Mode } from './hooks/useRipForm';
+import { useTheme } from './hooks/useTheme';
 import { useUpdate } from './hooks/useUpdate';
 import { useWindowHeight } from './hooks/useWindowHeight';
 
@@ -21,42 +24,61 @@ const MODES: { value: Mode; label: ReactNode }[] = [
 export function App() {
   const rip = useRip();
   const update = useUpdate();
-  const updating = update.status.state === 'downloading';
-  const locked = rip.busy || updating;
+  const [theme, setTheme] = useTheme();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const locked = rip.busy || update.installing;
   const form = useRipForm({ busy: locked, onEdit: rip.reset, onSubmit: rip.start });
   const ref = useWindowHeight<HTMLDivElement>();
 
   return (
-    <div ref={ref} {...form.dropHandlers} className="mx-auto max-w-[420px] bg-zinc-950 font-sans text-zinc-100 antialiased">
-      <TitleBar />
-      <main className="flex flex-col gap-6 px-6 pb-6">
-        <SegmentedControl label="Source" options={MODES} value={form.mode} onChange={form.setMode} disabled={locked} />
-        <form onSubmit={form.submit} noValidate className="flex flex-col gap-4">
-          <div className="h-12">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={form.mode} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} transition={{ duration: 0.12 }}>
-                {form.mode === 'url' ? (
-                  <LinkInput value={form.url} onChange={form.setUrl} invalid={!!form.error} disabled={locked} />
-                ) : (
-                  <DropZone file={form.file} onSelect={form.setFile} invalid={!!form.error} dragging={form.dragging} disabled={locked} />
-                )}
-              </motion.div>
-            </AnimatePresence>
-          </div>
-          <OutputOptions format={form.format} bitrate={form.bitrate} onFormat={form.setFormat} onBitrate={form.setBitrate} disabled={locked} />
-          <button type="submit" disabled={locked} className="control h-11 rounded-xl bg-accent text-sm font-semibold text-zinc-950 enabled:hover:brightness-110">
-            Save as {form.format.toUpperCase()}
-          </button>
-        </form>
-        <StatusBar
-          state={rip.state}
-          error={form.error}
-          update={update.status}
-          onCheck={update.check}
-          onInstall={update.install}
-          onCancel={rip.cancel}
-        />
-      </main>
+    <div ref={ref} {...form.dropHandlers} className="mx-auto max-w-[420px] bg-surface font-sans text-fg antialiased">
+      <TitleBar
+        version={update.version}
+        settingsOpen={settingsOpen}
+        updatePending={update.pending}
+        onToggleSettings={() => setSettingsOpen((open) => !open)}
+      />
+      <div className="relative">
+        {/* Stays mounted behind settings so the form and window height are kept. */}
+        <main inert={settingsOpen || update.installing} className="flex flex-col gap-6 px-6 pb-6">
+          <SegmentedControl label="Source" options={MODES} value={form.mode} onChange={form.setMode} disabled={locked} />
+          <form onSubmit={form.submit} noValidate className="flex flex-col gap-4">
+            <div className="h-12">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div key={form.mode} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} transition={{ duration: 0.12 }}>
+                  {form.mode === 'url' ? (
+                    <LinkInput value={form.url} onChange={form.setUrl} invalid={!!form.error} disabled={locked} />
+                  ) : (
+                    <DropZone file={form.file} onSelect={form.setFile} invalid={!!form.error} dragging={form.dragging} disabled={locked} />
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+            <OutputOptions format={form.format} bitrate={form.bitrate} onFormat={form.setFormat} onBitrate={form.setBitrate} disabled={locked} />
+            <button type="submit" disabled={locked} className="control h-11 rounded-xl bg-accent text-sm font-semibold text-zinc-950 enabled:hover:brightness-110">
+              Save as {form.format.toUpperCase()}
+            </button>
+          </form>
+          <StatusBar
+            state={rip.state}
+            error={form.error}
+            onCancel={rip.cancel}
+          />
+        </main>
+        <AnimatePresence>
+          {settingsOpen && (
+            <SettingsPanel
+              theme={theme}
+              onTheme={setTheme}
+              version={update.version}
+              update={update.status}
+              onCheck={update.check}
+              onClose={() => setSettingsOpen(false)}
+            />
+          )}
+        </AnimatePresence>
+        <AnimatePresence>{update.installing && <UpdateOverlay update={update.status} />}</AnimatePresence>
+      </div>
       <ErrorDialog failure={rip.failure} onClose={rip.dismissFailure} />
     </div>
   );

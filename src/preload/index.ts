@@ -20,9 +20,10 @@ const api: RipApi = {
   },
   readClipboard: () => ipcRenderer.invoke('clipboard'),
   reveal: (path) => ipcRenderer.send('reveal', path),
+  getVersion: () => ipcRenderer.invoke('version'),
+  setTheme: (theme) => ipcRenderer.send('theme', theme),
   update: {
     check: () => ipcRenderer.send('update-check'),
-    install: () => ipcRenderer.send('update-install'),
     get: () => ipcRenderer.invoke('update-get'),
     onChange: (listener) => subscribe('update', listener),
   },

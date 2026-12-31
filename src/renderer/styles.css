@@ -1,17 +1,77 @@
 @import "tailwindcss";
 
-@theme {
+/* Colours are named by role so both themes share the same components. */
+@theme inline {
   --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
   --color-accent: #21c982;
+  --color-accent-ink: var(--accent-ink);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-field: var(--field);
+  --color-field-hover: var(--field-hover);
+  --color-pill: var(--pill);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-danger: var(--danger);
+  --color-warn: #fbbf24;
+  --shadow-pill: var(--pill-shadow);
 }
 
-html { color-scheme: dark; }
-html, body { margin: 0; overflow: hidden; background: #09090b; user-select: none; }
+:root {
+  color-scheme: dark;
+  --surface: #09090b;
+  --raised: #18181b;
+  --field: rgb(255 255 255 / 0.02);
+  --field-hover: rgb(255 255 255 / 0.04);
+  --pill: rgb(255 255 255 / 0.1);
+  --hover: rgb(255 255 255 / 0.1);
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.25);
+  --fg: #f4f4f5;
+  --soft: #a1a1aa;
+  --muted: #71717a;
+  --faint: #52525b;
+  --accent-ink: #21c982;
+  --danger: #f87171;
+  --pill-shadow: 0 0 transparent;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --surface: #fafafa;
+  --raised: #ffffff;
+  --field: #ffffff;
+  --field-hover: #f4f4f5;
+  --pill: #ffffff;
+  --hover: rgb(9 9 11 / 0.06);
+  --line: #e4e4e7;
+  --line-strong: #a1a1aa;
+  --fg: #18181b;
+  --soft: #52525b;
+  --muted: #71717a;
+  --faint: #a1a1aa;
+  --accent-ink: #047857;
+  --danger: #dc2626;
+  --pill-shadow: 0 1px 3px rgb(9 9 11 / 0.12), 0 0 0 1px rgb(9 9 11 / 0.06);
+}
+
+html, body { margin: 0; overflow: hidden; background: var(--surface); user-select: none; }
+body { transition: background-color 200ms ease-out; }
 .drag { -webkit-app-region: drag; }
 .no-drag { -webkit-app-region: no-drag; }
 
 @utility control {
   @apply outline-none transition-all duration-200 ease-out focus-visible:ring-2 focus-visible:ring-accent/70 enabled:active:scale-[0.98] disabled:opacity-40;
+}
+
+@utility icon-button {
+  -webkit-app-region: no-drag;
+  @apply control grid size-8 place-items-center rounded-lg text-muted hover:bg-hover hover:text-fg;
 }
 
 @utility indeterminate {

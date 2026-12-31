@@ -7,7 +7,9 @@ Rebuilt from [ripaudio](https://github.com/kysolace/ripaudio) with Electron, Rea
 
 1. Choose **Link** or **Video file** (or drop a file anywhere on the window).
 2. Pick **MP3** (320, 256, 192, 128 or 96 kbps) or **WAV**.
-3. Press **Save** (or Enter) and choose where the file goes. `Esc` closes pop-ups.
+3. Press **Save** (or Enter) and choose where the file goes. `Esc` closes pop-ups and settings.
+
+The gear opens settings: dark or light theme, and software update.
 
 ## Install
 
@@ -27,8 +29,8 @@ npm run dist     # build the installer into ./release
 
 ## Release
 
-Push a version tag (for example `git tag v2.0.0 && git push origin v2.0.0`). GitHub Actions builds the installer and
-publishes the release. Installed copies then offer the update. In-app updates need this repository to be public.
+Push a version tag (for example `git tag v1.0.0 && git push origin v1.0.0`). GitHub Actions builds the installer and
+publishes the release. Installed copies download, install and restart into it automatically. In-app updates need this repository to be public.
 
 ## Layout
 

@@ -40,9 +40,10 @@ export function createMockApi(): RipApi {
     describeFile: (file) => ({ path: file.name, name: file.name }),
     readClipboard: async () => 'https://soundcloud.com/artist/late-night-demo',
     reveal: () => undefined,
+    getVersion: async () => '1.0.0',
+    setTheme: () => undefined,
     update: {
       check: () => undefined,
-      install: () => undefined,
       get: async () => ({ state: 'current' }),
       onChange: () => () => undefined,
     },

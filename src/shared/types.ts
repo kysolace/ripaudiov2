@@ -20,13 +20,17 @@ export type RipResult =
   | { status: 'cancelled' }
   | { status: 'error'; message: string; details?: string };
 
-export type UpdateState = 'unsupported' | 'idle' | 'checking' | 'current' | 'available' | 'downloading';
+export type UpdateState = 'unsupported' | 'checking' | 'current' | 'available' | 'downloading' | 'installing' | 'error';
 
 export interface UpdateStatus {
   state: UpdateState;
+  /** Set once a newer version has been found. */
+  version?: string;
   percent?: number;
   error?: string;
 }
+
+export type Theme = 'dark' | 'light';
 
 export interface MediaFile {
   path: string;
@@ -41,9 +45,10 @@ export interface RipApi {
   describeFile(file: File): MediaFile | null;
   readClipboard(): Promise<string>;
   reveal(path: string): void;
+  getVersion(): Promise<string>;
+  setTheme(theme: Theme): void;
   update: {
     check(): void;
-    install(): void;
     get(): Promise<UpdateStatus>;
     onChange(listener: (status: UpdateStatus) => void): () => void;
   };

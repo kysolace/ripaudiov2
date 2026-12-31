@@ -17,7 +17,7 @@ export function DropZone({ file, onSelect, invalid, dragging, disabled }: Props)
     if (picked) onSelect(picked);
   }
 
-  const border = invalid ? 'border-red-500/70' : dragging ? 'border-accent bg-accent/5' : 'border-white/15 hover:border-white/30';
+  const border = invalid ? 'border-danger/70' : dragging ? 'border-accent bg-accent/5' : 'border-line hover:border-line-strong';
   const Icon = file ? FileVideo : Upload;
 
   return (
@@ -26,14 +26,14 @@ export function DropZone({ file, onSelect, invalid, dragging, disabled }: Props)
         type="button"
         disabled={disabled}
         onClick={browse}
-        className={`control flex h-12 w-full items-center gap-3 rounded-xl border border-dashed bg-white/[0.02] pr-12 pl-4 text-left hover:bg-white/[0.04] ${border}`}
+        className={`control flex h-12 w-full items-center gap-3 rounded-xl border border-dashed bg-field pr-12 pl-4 text-left hover:bg-field-hover ${border}`}
       >
-        <Icon size={16} className="shrink-0 text-zinc-400" />
+        <Icon size={16} className="shrink-0 text-soft" />
         <motion.span
           key={file?.path ?? 'empty'}
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`truncate text-sm ${file ? 'text-zinc-200' : 'text-zinc-500'}`}
+          className={`truncate text-sm ${file ? 'text-fg' : 'text-muted'}`}
         >
           {file ? file.name : 'Drop a video file or browse'}
         </motion.span>
@@ -43,7 +43,7 @@ export function DropZone({ file, onSelect, invalid, dragging, disabled }: Props)
           type="button"
           aria-label="Remove file"
           onClick={() => onSelect(null)}
-          className="control absolute top-3 right-3 grid size-6 place-items-center rounded-md text-zinc-500 hover:bg-white/10 hover:text-white"
+          className="control absolute top-3 right-3 grid size-6 place-items-center rounded-md text-muted hover:bg-hover hover:text-fg"
         >
           <X size={14} />
         </button>

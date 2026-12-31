@@ -1,19 +1,34 @@
-import { Minus, X } from 'lucide-react';
+import { ArrowLeft, Minus, Settings, X } from 'lucide-react';
 import { api } from '../lib/api';
 
-const button = 'control no-drag grid size-8 place-items-center rounded-lg text-zinc-500 hover:bg-white/10 hover:text-white';
+interface Props {
+  version: string;
+  settingsOpen: boolean;
+  updatePending: boolean;
+  onToggleSettings(): void;
+}
 
-export function TitleBar() {
+export function TitleBar({ version, settingsOpen, updatePending, onToggleSettings }: Props) {
+  const label = settingsOpen ? 'Back' : updatePending ? 'Settings, update available' : 'Settings';
   return (
-    <header className="drag flex items-center justify-between py-3 pr-3 pl-6">
-      <h1 className="text-sm font-semibold tracking-tight text-white">
-        rip<span className="text-zinc-400">Audio</span>
+    <header className="drag relative flex items-center justify-between px-4 py-3">
+      <button type="button" className="icon-button relative" aria-label={label} title={label} onClick={onToggleSettings}>
+        {settingsOpen ? <ArrowLeft size={16} /> : <Settings size={16} />}
+        {updatePending && !settingsOpen && (
+          <span aria-hidden className="absolute top-0.5 right-0.5 grid size-3 place-items-center rounded-full bg-warn text-[9px] leading-none font-bold text-zinc-950 ring-2 ring-surface">
+            !
+          </span>
+        )}
+      </button>
+      <h1 className="pointer-events-none absolute inset-x-0 text-center text-sm font-semibold tracking-tight text-fg">
+        rip<span className="text-soft">Audio</span>
+        {version && <span className="font-normal text-muted tabular-nums"> • v{version}</span>}
       </h1>
       <div className="flex gap-1">
-        <button type="button" className={button} aria-label="Minimize" onClick={api.window.minimize}>
+        <button type="button" className="icon-button" aria-label="Minimize" onClick={api.window.minimize}>
           <Minus size={16} />
         </button>
-        <button type="button" className={button} aria-label="Close" onClick={api.window.close}>
+        <button type="button" className="icon-button" aria-label="Close" onClick={api.window.close}>
           <X size={16} />
         </button>
       </div>
