@@ -33,7 +33,7 @@ export function DropZone({ file, onSelect, invalid, dragging, disabled }: Props)
           key={file?.path ?? 'empty'}
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`truncate text-sm ${file ? 'text-fg' : 'text-muted'}`}
+          className={`min-w-0 truncate text-sm ${file ? 'text-fg' : 'text-muted'}`}
         >
           {file ? file.name : 'Drop a video file or browse'}
         </motion.span>

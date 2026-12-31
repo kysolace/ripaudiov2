@@ -41,9 +41,9 @@ export function App() {
         updateAvailable={update.available}
         onToggleSettings={() => setSettingsOpen((open) => !open)}
       />
-      <div className="relative grid">
+      <div className="relative grid grid-cols-1">
         {/* Stays mounted behind settings so the form and window height are kept. */}
-        <main inert={settingsOpen || update.installing} className="col-start-1 row-start-1 flex flex-col justify-between gap-6 px-6 pt-1 pb-6">
+        <main inert={settingsOpen || update.installing} className="col-start-1 row-start-1 flex min-w-0 flex-col justify-between gap-6 px-6 pt-1 pb-6">
           <SegmentedControl label="Source" options={MODES} value={form.mode} onChange={form.setMode} disabled={locked} />
           <form onSubmit={form.submit} noValidate className="flex flex-col gap-6">
             <div className="h-12">
