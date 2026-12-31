@@ -10,7 +10,7 @@ import { updateTools } from './toolUpdater';
 
 /** Sizes the whole interface and its window. */
 const SCALE = 0.98; // 1.15 reduced by 15%
-const WIDTH = Math.round(480 * SCALE);
+const WIDTH = Math.round(420 * SCALE);
 let window: BrowserWindow | null = null;
 let job: AbortController | null = null;
 

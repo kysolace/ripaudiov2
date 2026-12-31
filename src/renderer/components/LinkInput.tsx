@@ -28,7 +28,7 @@ export function LinkInput({ value, onChange, invalid, disabled }: Props) {
         value={value}
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
-        placeholder="Paste a link from YouTube, SoundCloud, Instagram Reels or TikTok"
+        placeholder="Paste a link from YouTube, SoundCloud, Reels or TikTok"
         className="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none select-text placeholder:text-xs placeholder:text-faint disabled:opacity-40"
       />
       <button
