@@ -23,7 +23,7 @@ const api: RipApi = {
   getVersion: () => ipcRenderer.invoke('version'),
   setTheme: (theme) => ipcRenderer.send('theme', theme),
   update: {
-    check: () => ipcRenderer.send('update-check'),
+    run: () => ipcRenderer.send('update-run'),
     get: () => ipcRenderer.invoke('update-get'),
     onChange: (listener) => subscribe('update', listener),
   },

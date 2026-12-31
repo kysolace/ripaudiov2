@@ -43,7 +43,7 @@ export function createMockApi(): RipApi {
     getVersion: async () => '1.0.0',
     setTheme: () => undefined,
     update: {
-      check: () => undefined,
+      run: () => undefined,
       get: async () => ({ state: 'current' }),
       onChange: () => () => undefined,
     },

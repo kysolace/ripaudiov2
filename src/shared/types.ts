@@ -20,7 +20,7 @@ export type RipResult =
   | { status: 'cancelled' }
   | { status: 'error'; message: string; details?: string };
 
-export type UpdateState = 'unsupported' | 'checking' | 'current' | 'available' | 'downloading' | 'installing' | 'error';
+export type UpdateState = 'unsupported' | 'idle' | 'checking' | 'current' | 'available' | 'downloading' | 'installing' | 'error';
 
 export interface UpdateStatus {
   state: UpdateState;
@@ -48,7 +48,8 @@ export interface RipApi {
   getVersion(): Promise<string>;
   setTheme(theme: Theme): void;
   update: {
-    check(): void;
+    /** Checks for an update, and downloads and installs one if found. */
+    run(): void;
     get(): Promise<UpdateStatus>;
     onChange(listener: (status: UpdateStatus) => void): () => void;
   };

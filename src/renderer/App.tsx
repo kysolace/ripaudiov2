@@ -35,7 +35,7 @@ export function App() {
       <TitleBar
         version={update.version}
         settingsOpen={settingsOpen}
-        updatePending={update.pending}
+        updateAvailable={update.available}
         onToggleSettings={() => setSettingsOpen((open) => !open)}
       />
       <div className="relative">
@@ -72,7 +72,8 @@ export function App() {
               onTheme={setTheme}
               version={update.version}
               update={update.status}
-              onCheck={update.check}
+              busy={rip.busy}
+              onUpdate={update.run}
               onClose={() => setSettingsOpen(false)}
             />
           )}

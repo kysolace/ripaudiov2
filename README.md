@@ -30,7 +30,7 @@ npm run dist     # build the installer into ./release
 ## Release
 
 Push a version tag (for example `git tag v1.0.0 && git push origin v1.0.0`). GitHub Actions builds the installer and
-publishes the release. Installed copies download, install and restart into it automatically. In-app updates need this repository to be public.
+publishes the release. Installed copies look for it at launch and mark the settings gear; the user chooses when to install it. In-app updates need this repository to be public.
 
 ## Layout
 

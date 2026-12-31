@@ -32,10 +32,10 @@ export function OutputOptions({ format, bitrate, onFormat, onBitrate, disabled }
                   onChange={onBitrate}
                   disabled={disabled}
                 />
-                <p className="text-center text-xs text-muted">kbps · lossy, smaller files</p>
+                <p className="text-center text-xs text-muted">kbps · Lossy, smaller files</p>
               </div>
             ) : (
-              <p className="pt-4 text-center text-xs text-muted">Uncompressed audio, larger files</p>
+              <p className="pt-4 text-center text-xs text-muted">Uncompressed, larger files</p>
             )}
           </motion.div>
         </AnimatePresence>

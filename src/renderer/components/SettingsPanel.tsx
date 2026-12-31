@@ -1,4 +1,4 @@
-import { Check, CircleAlert, LoaderCircle, Moon, RefreshCw, Sun } from 'lucide-react';
+import { ArrowDownToLine, Check, CircleAlert, LoaderCircle, Moon, RefreshCw, Sun } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { Theme, UpdateStatus } from '../../shared/types';
@@ -10,7 +10,9 @@ interface Props {
   onTheme(theme: Theme): void;
   version: string;
   update: UpdateStatus;
-  onCheck(): void;
+  /** A rip is running, so an update cannot start yet. */
+  busy: boolean;
+  onUpdate(): void;
   onClose(): void;
 }
 
@@ -27,9 +29,12 @@ function StatusIcon({ state }: { state: UpdateStatus['state'] }) {
   return null;
 }
 
-export function SettingsPanel({ theme, onTheme, version, update, onCheck, onClose }: Props) {
+export function SettingsPanel({ theme, onTheme, version, update, busy, onUpdate, onClose }: Props) {
   const panel = useRef<HTMLElement>(null);
   useEffect(() => panel.current?.focus(), []);
+  const available = update.state === 'available';
+  const message = describeUpdate(update);
+  const Icon = available ? ArrowDownToLine : RefreshCw;
 
   return (
     <motion.section
@@ -52,21 +57,22 @@ export function SettingsPanel({ theme, onTheme, version, update, onCheck, onClos
         <div className="flex flex-col gap-4 rounded-xl border border-line bg-field p-4">
           <div className="flex flex-col gap-1">
             <p className="text-sm font-medium text-fg tabular-nums">ripAudio {version && `v${version}`}</p>
-            <p role="status" title={update.error} className="flex items-center gap-2 text-xs text-soft">
-              <StatusIcon state={update.state} />
-              {describeUpdate(update)}
-            </p>
+            {message && (
+              <p role="status" title={update.error} className="flex items-center gap-2 text-xs text-soft">
+                <StatusIcon state={update.state} />
+                {message}
+              </p>
+            )}
           </div>
           <button
             type="button"
-            onClick={onCheck}
-            disabled={update.state !== 'current' && update.state !== 'error'}
+            onClick={onUpdate}
+            disabled={!['idle', 'current', 'error', 'available'].includes(update.state) || (available && busy)}
             className="control flex h-9 items-center justify-center gap-2 rounded-lg border border-line text-xs font-medium text-fg enabled:hover:bg-hover"
           >
-            <RefreshCw size={14} /> Check for updates
+            <Icon size={14} /> {available ? 'Install update' : 'Check for updates'}
           </button>
         </div>
-        <p className="text-xs text-muted">Updates install automatically when ripAudio starts.</p>
       </div>
     </motion.section>
   );

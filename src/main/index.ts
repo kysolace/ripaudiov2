@@ -98,7 +98,6 @@ function registerIpc(updater: ReturnType<typeof createAppUpdater>): void {
       );
     } finally {
       job = null;
-      updater.resume();
     }
   });
   ipcMain.on('cancel', () => job?.abort());
@@ -122,7 +121,7 @@ function registerIpc(updater: ReturnType<typeof createAppUpdater>): void {
   ipcMain.on('reveal', (_event, file: string) => {
     if (typeof file === 'string' && existsSync(file)) shell.showItemInFolder(file);
   });
-  ipcMain.on('update-check', () => updater.check());
+  ipcMain.on('update-run', () => updater.update());
   ipcMain.handle('update-get', () => updater.get());
   ipcMain.handle('version', () => app.getVersion());
   ipcMain.on('theme', (_event, theme: Theme) => {
@@ -161,7 +160,7 @@ if (!app.requestSingleInstanceLock()) {
     });
     registerIpc(updater);
     createWindow();
-    updater.check();
+    updater.checkOnLaunch();
     if (app.isPackaged && process.platform === 'win32') void updateTools(updatedTools());
   });
 }

@@ -14,8 +14,8 @@ export function useUpdate() {
   }, []);
 
   const installing = status.state === 'downloading' || status.state === 'installing';
-  /** A newer version exists and is not installed yet. */
-  const pending = installing || status.state === 'available' || (status.state === 'error' && !!status.version);
+  /** A newer version has been found and can be downloaded. */
+  const available = status.state === 'available';
 
-  return { status, version, installing, pending, check: api.update.check };
+  return { status, version, installing, available, run: api.update.run };
 }
