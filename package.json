@@ -1,7 +1,7 @@
 {
   "name": "ripaudio",
   "productName": "ripAudio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Rip audio from media links and video files to MP3 or WAV.",
   "author": "kysolace",
   "private": true,
