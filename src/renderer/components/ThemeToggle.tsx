@@ -8,12 +8,12 @@ interface Props {
   onChange(theme: Theme): void;
 }
 
-/** Title bar button that flips the theme. The tooltip names the mode in use. */
+/** Title bar button that flips the theme. The tooltip names the mode a click switches to. */
 export function ThemeToggle({ theme, onChange }: Props) {
   const dark = theme === 'dark';
   const Icon = dark ? Sun : Moon;
   return (
-    <Tooltip label={dark ? 'Dark mode' : 'Light mode'}>
+    <Tooltip label={dark ? 'Light mode' : 'Dark mode'}>
       <button
         type="button"
         className="icon-button"
