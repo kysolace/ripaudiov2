@@ -3,7 +3,7 @@ import { useId, type KeyboardEvent, type ReactNode } from 'react';
 
 interface Props<T> {
   label: string;
-  options: readonly { value: T; label: ReactNode }[];
+  options: readonly { value: T; label: ReactNode; describedBy?: string }[];
   value: T;
   onChange(value: T): void;
   disabled?: boolean;
@@ -33,6 +33,7 @@ export function SegmentedControl<T extends string | number>({ label, options, va
             type="button"
             role="radio"
             aria-checked={selected}
+            aria-describedby={option.describedBy}
             tabIndex={selected ? 0 : -1}
             disabled={disabled}
             onClick={() => onChange(option.value)}

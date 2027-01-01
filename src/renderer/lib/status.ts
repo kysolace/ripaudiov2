@@ -1,7 +1,7 @@
 import type { UpdateStatus } from '../../shared/types';
 import type { RipState } from '../hooks/useRip';
 
-const PHASES = { preparing: 'Reading source…', saving: 'Choose where to save', downloading: 'Downloading' };
+const PHASES = { preparing: 'Reading source…', saving: 'Choose where to save', downloading: 'Downloading', writing: 'Saving' };
 
 export function describeStatus(state: RipState): string {
   if (state.kind === 'done') return 'Saved';
@@ -9,20 +9,20 @@ export function describeStatus(state: RipState): string {
   if (state.kind === 'idle') return 'Ready';
   const { phase, percent } = state.progress;
   if (percent !== null) return `${PHASES[phase]} · ${Math.round(percent)}%`;
-  return phase === 'downloading' ? `${PHASES[phase]}…` : PHASES[phase];
+  return phase === 'downloading' || phase === 'writing' ? `${PHASES[phase]}…` : PHASES[phase];
 }
 
 /** Empty when there is nothing the user needs to know. */
 export function describeUpdate({ state, version, error }: UpdateStatus): string {
   switch (state) {
     case 'unsupported':
-      return 'Updates work in the installed app.';
+      return 'Installed app only.';
     case 'checking':
       return 'Checking for updates…';
     case 'current':
       return 'Up to date.';
     case 'available':
-      return error ? `v${version} couldn't be installed. Try again.` : `v${version} is available.`;
+      return error ? `v${version} failed. Try again.` : `v${version} is available.`;
     case 'error':
       return "Couldn't check for updates.";
     case 'downloading':

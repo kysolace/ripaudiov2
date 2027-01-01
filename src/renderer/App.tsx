@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useState, type ReactNode } from 'react';
 import { DropZone } from './components/DropZone';
 import { ErrorDialog } from './components/ErrorDialog';
+import { FormatPicker } from './components/FormatPicker';
 import { LinkInput } from './components/LinkInput';
 import { SegmentedControl } from './components/SegmentedControl';
 import { SettingsPanel } from './components/SettingsPanel';
@@ -11,14 +12,10 @@ import { TitleBar } from './components/TitleBar';
 import { UpdateOverlay } from './components/UpdateOverlay';
 import { useRip } from './hooks/useRip';
 import { useRipForm, type Mode } from './hooks/useRipForm';
+import { useStoredFlag } from './hooks/useStoredFlag';
 import { useTheme } from './hooks/useTheme';
 import { useUpdate } from './hooks/useUpdate';
 import { useWindowHeight } from './hooks/useWindowHeight';
-
-const FORMATS = [
-  { value: 'mp3', label: 'MP3' },
-  { value: 'wav', label: 'WAV' },
-] as const;
 
 const MODES: { value: Mode; label: ReactNode }[] = [
   { value: 'url', label: <><Link2 size={14} /> Link</> },
@@ -29,6 +26,7 @@ export function App() {
   const rip = useRip();
   const update = useUpdate();
   const [theme, setTheme] = useTheme();
+  const [showTips, setShowTips] = useStoredFlag('formatTips', true);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const locked = rip.busy || update.installing;
   const form = useRipForm({ busy: locked, onEdit: rip.reset, onSubmit: rip.start });
@@ -57,7 +55,7 @@ export function App() {
                 </motion.div>
               </AnimatePresence>
             </div>
-            <SegmentedControl label="Format" options={FORMATS} value={form.format} onChange={form.setFormat} disabled={locked} />
+            <FormatPicker value={form.format} onChange={form.setFormat} disabled={locked} showTips={showTips} />
             <button type="submit" disabled={locked} className="control h-12 rounded-xl bg-accent text-sm font-semibold text-zinc-950 enabled:hover:brightness-110">
               Save as {form.format.toUpperCase()}
             </button>
@@ -74,6 +72,8 @@ export function App() {
           onTheme={setTheme}
           bitrate={form.bitrate}
           onBitrate={form.setBitrate}
+          showTips={showTips}
+          onShowTips={setShowTips}
           version={update.version}
           update={update.status}
           busy={rip.busy}

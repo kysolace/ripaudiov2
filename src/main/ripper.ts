@@ -101,14 +101,14 @@ export async function rip(request: RipRequest, deps: RipperDeps, signal: AbortSi
         },
       );
     } else {
-      deps.onProgress({ phase: 'downloading', percent: null });
+      deps.onProgress({ phase: 'writing', percent: null });
       const parse = createConvertParser();
       await run(ffmpeg, convertArgs(source.path, staged, format, bitrate), {
         signal,
         onLine: (line) => {
           const percent = parse(line);
           // 100% is reserved for the saved file.
-          if (percent !== null) deps.onProgress({ phase: 'downloading', percent: Math.min(99, percent) });
+          if (percent !== null) deps.onProgress({ phase: 'writing', percent: Math.min(99, percent) });
         },
       });
     }
