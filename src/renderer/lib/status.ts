@@ -1,7 +1,7 @@
 import type { UpdateStatus } from '../../shared/types';
 import type { RipState } from '../hooks/useRip';
 
-const PHASES = { preparing: 'Reading source…', saving: 'Choose where to save', downloading: 'Downloading', converting: 'Converting' };
+const PHASES = { preparing: 'Reading source…', saving: 'Choose where to save', downloading: 'Downloading…', converting: 'Converting…' };
 
 export function describeStatus(state: RipState): string {
   if (state.kind === 'done') return 'Saved';
@@ -20,7 +20,7 @@ export function describeUpdate({ state, version, error }: UpdateStatus): string 
     case 'checking':
       return 'Checking for updates…';
     case 'current':
-      return 'Your software is up to date.';
+      return 'Up to date.';
     case 'available':
       return error ? `v${version} couldn't be installed. Try again.` : `v${version} is available.`;
     case 'error':
