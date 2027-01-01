@@ -16,13 +16,13 @@ export function describeStatus(state: RipState): string {
 export function describeUpdate({ state, version, error }: UpdateStatus): string {
   switch (state) {
     case 'unsupported':
-      return 'Installed app only.';
+      return 'Updates work in the installed app.';
     case 'checking':
       return 'Checking for updates…';
     case 'current':
       return 'Up to date.';
     case 'available':
-      return error ? `v${version} failed. Try again.` : `v${version} is available.`;
+      return error ? `v${version} couldn't be installed. Try again.` : `v${version} is available.`;
     case 'error':
       return "Couldn't check for updates.";
     case 'downloading':

@@ -38,6 +38,8 @@ export function App() {
         settingsOpen={settingsOpen}
         updateAvailable={update.available}
         onToggleSettings={() => setSettingsOpen((open) => !open)}
+        theme={theme}
+        onTheme={setTheme}
       />
       <div className="relative grid grid-cols-1">
         {/* Stays mounted behind settings so the form and window height are kept. */}
@@ -68,8 +70,6 @@ export function App() {
         </main>
         <SettingsPanel
           open={settingsOpen}
-          theme={theme}
-          onTheme={setTheme}
           bitrate={form.bitrate}
           onBitrate={form.setBitrate}
           showTips={showTips}

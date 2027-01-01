@@ -10,7 +10,7 @@ Links must point at a YouTube video, SoundCloud track, Instagram Reel or TikTok 
 2. Pick **MP3** or **WAV**. The MP3 bitrate (320, 256, 192, 128 or 96 kbps) is set in settings and remembered.
 3. Press **Save** (or Enter) and choose where the file goes. `Esc` closes pop-ups and settings.
 
-The gear opens settings: dark or light theme, default MP3 bitrate, format tips on or off, and software version.
+The gear opens settings: default MP3 bitrate, format tips on or off, and software version. The sun and moon button next to it switches between dark and light.
 
 ## Install
 

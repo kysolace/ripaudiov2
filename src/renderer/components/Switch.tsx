@@ -14,7 +14,7 @@ export function Switch({ label, checked, onChange }: Props) {
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="control flex w-full items-center justify-between rounded-xl border border-line bg-field px-3 py-1.5 text-xs font-medium text-fg enabled:hover:bg-field-hover"
+      className="control flex w-full items-center justify-between rounded-xl border border-line bg-field px-3 py-2 text-xs font-medium text-fg enabled:hover:bg-field-hover"
     >
       {label}
       <span className={`flex h-5 w-9 rounded-full p-0.5 transition-colors duration-200 ${checked ? 'justify-end bg-accent' : 'justify-start bg-line-strong'}`}>
