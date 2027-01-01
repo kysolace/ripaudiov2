@@ -1,7 +1,7 @@
 import type { UpdateStatus } from '../../shared/types';
 import type { RipState } from '../hooks/useRip';
 
-const PHASES = { preparing: 'Reading source…', saving: 'Choose where to save', downloading: 'Downloading…', converting: 'Converting…' };
+const PHASES = { preparing: 'Reading source…', saving: 'Choose where to save', downloading: 'Downloading', converting: 'Converting' };
 
 export function describeStatus(state: RipState): string {
   if (state.kind === 'done') return 'Saved';
