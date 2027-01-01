@@ -49,7 +49,7 @@ export function SettingsPanel({ open, theme, onTheme, bitrate, onBitrate, versio
       inert={!open}
       // Shares a grid cell with the main view, so the window always fits the taller of the two.
       // Visibility is only transitioned on the way out, so the panel can take focus as soon as it opens.
-      className={`z-[5] col-start-1 row-start-1 flex flex-col gap-4 bg-surface px-6 pt-1 pb-6 outline-none duration-200 ease-out ${
+      className={`z-[5] col-start-1 row-start-1 flex flex-col gap-3 bg-surface px-6 pt-1 pb-4 outline-none duration-200 ease-out ${
         open ? 'visible translate-x-0 opacity-100 transition-[opacity,translate]' : 'invisible -translate-x-3 opacity-0 transition-[opacity,translate,visibility]'
       }`}
     >
@@ -65,10 +65,14 @@ export function SettingsPanel({ open, theme, onTheme, bitrate, onBitrate, versio
           value={bitrate}
           onChange={onBitrate}
         />
+        <div className="flex justify-between px-1 text-xs">
+          <span className="text-accent-ink">Best quality</span>
+          <span className="text-muted">Smallest file</span>
+        </div>
       </div>
       <div className="flex flex-col gap-2">
         <h2 className="text-xs font-medium text-muted">Software update</h2>
-        <div className="flex flex-col gap-3 rounded-xl border border-line bg-field p-3">
+        <div className="flex flex-col gap-2 rounded-xl border border-line bg-field p-3">
           <div className="flex flex-col gap-1">
             <p className="text-sm font-medium text-fg tabular-nums">ripAudio {version && `v${version}`}</p>
             {message && (
@@ -82,7 +86,7 @@ export function SettingsPanel({ open, theme, onTheme, bitrate, onBitrate, versio
             type="button"
             onClick={onUpdate}
             disabled={!['idle', 'current', 'error', 'available'].includes(update.state) || (available && busy)}
-            className="control flex h-9 items-center justify-center gap-2 rounded-lg border border-line text-xs font-medium text-fg enabled:hover:bg-hover"
+            className="control flex h-8 items-center justify-center gap-2 rounded-lg border border-line text-xs font-medium text-fg enabled:hover:bg-hover"
           >
             <Icon size={14} /> {available ? 'Install update' : 'Check for updates'}
           </button>

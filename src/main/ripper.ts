@@ -15,6 +15,9 @@ export interface RipperDeps {
   onProgress(progress: Progress): void;
 }
 
+/** How much of the progress bar the download itself fills. */
+const DOWNLOAD_SHARE = 0.95;
+
 const MISSING_TOOLS: RipResult = {
   status: 'error',
   message: 'Required media tools were not found.',
@@ -91,21 +94,21 @@ export async function rip(request: RipRequest, deps: RipperDeps, signal: AbortSi
           onLine: (line) => {
             const percent = parseDownloadPercent(line);
             if (percent === null) return;
-            // At 100% yt-dlp still has to encode the audio.
-            deps.onProgress(
-              percent >= 100 ? { phase: 'converting', percent: null } : { phase: 'downloading', percent },
-            );
+            // yt-dlp still encodes the audio afterwards and reports nothing while it does,
+            // so the bar keeps the last few percent until the file is saved.
+            deps.onProgress({ phase: 'downloading', percent: percent * DOWNLOAD_SHARE });
           },
         },
       );
     } else {
-      deps.onProgress({ phase: 'converting', percent: null });
+      deps.onProgress({ phase: 'downloading', percent: null });
       const parse = createConvertParser();
       await run(ffmpeg, convertArgs(source.path, staged, format, bitrate), {
         signal,
         onLine: (line) => {
           const percent = parse(line);
-          if (percent !== null) deps.onProgress({ phase: 'converting', percent });
+          // 100% is reserved for the saved file.
+          if (percent !== null) deps.onProgress({ phase: 'downloading', percent: Math.min(99, percent) });
         },
       });
     }

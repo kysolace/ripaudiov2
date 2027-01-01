@@ -50,7 +50,7 @@ printf audio > "$(printf %s "$out" | sed 's/%(ext)s/mp3/')"`,
     const { result, progress, suggested, target } = await download('https://youtu.be/song');
     expect(result).toEqual({ status: 'done', path: target });
     expect(suggested).toBe('My_ Song.mp3');
-    expect(progress).toContainEqual({ phase: 'downloading', percent: 50 });
+    expect(progress).toContainEqual({ phase: 'downloading', percent: 47.5 });
     expect(readFileSync(target, 'utf8')).toBe('audio');
     expect(leftovers()).toEqual([]);
   });

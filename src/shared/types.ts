@@ -10,7 +10,7 @@ export interface RipRequest {
 }
 
 export interface Progress {
-  phase: 'preparing' | 'saving' | 'downloading' | 'converting';
+  phase: 'preparing' | 'saving' | 'downloading';
   /** null means the total is unknown. */
   percent: number | null;
 }

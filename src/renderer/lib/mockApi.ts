@@ -19,7 +19,7 @@ export function createMockApi(): RipApi {
       await wait(700);
       for (let percent = 0; percent <= 100; percent += 4) {
         if (cancelled) return { status: 'cancelled' };
-        emit({ phase: source.kind === 'url' ? 'downloading' : 'converting', percent });
+        emit({ phase: 'downloading', percent });
         await wait(90);
       }
       if (source.kind === 'url' && source.url.includes('fail')) {
