@@ -53,7 +53,7 @@ export function UpdateOverlay({ update }: { update: UpdateStatus }) {
       <div className="flex flex-col items-center gap-2 text-center" role="status">
         <h2 className="text-base font-semibold text-fg">{installing ? 'Installing update' : 'Downloading update'}</h2>
         <p className="text-xs text-muted tabular-nums">
-          {installing ? 'ripAudio will restart in a moment.' : `Version ${update.version} is on its way.`}
+          {installing ? 'ripAudio will restart in a few seconds.' : `Version ${update.version} is on its way.`}
         </p>
       </div>
     </motion.div>
